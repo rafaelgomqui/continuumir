@@ -1,0 +1,41 @@
+# Playbook de ejemplo (borrador F1). El esquema definitivo se fija en la tarea 2.2.
+id: ransomware-v0
+nombre: Respuesta inicial a ransomware
+version: 0.1
+plazos:
+  aviso_temprano_nis2: 24h
+  notificacion_nis2: 72h
+tareas:
+  - id: aislar
+    titulo: Aislar los equipos afectados de la red
+    rol: tecnico
+    limite: 30m
+  - id: sala
+    titulo: Abrir la sala de crisis y convocar al equipo
+    rol: coordinador
+    limite: 15m
+  - id: alcance
+    titulo: Determinar el alcance (equipos y servicios cifrados)
+    rol: tecnico
+    depende_de: [aislar]
+    limite: 2h
+  - id: decision_exfiltracion
+    tipo: decision
+    pregunta: ¿Hay indicios de exfiltración de datos personales?
+    depende_de: [alcance]
+    si: [aviso_aepd]
+    no: [copias]
+  - id: aviso_aepd
+    titulo: Preparar la notificación de brecha a la autoridad de protección de datos
+    rol: coordinador
+    limite: 72h
+  - id: copias
+    titulo: Validar integridad y fecha de las copias de seguridad
+    rol: tecnico
+    depende_de: [alcance]
+    limite: 4h
+  - id: aviso_csirt
+    titulo: Enviar el aviso temprano al CSIRT de referencia
+    rol: coordinador
+    depende_de: [sala]
+    limite: 24h
