@@ -1,0 +1,24 @@
+# Dependencias y compilación
+node_modules/
+dist/
+build/
+coverage/
+
+# Secretos y claves
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Datos locales
+*.sqlite
+data/
+backups/
+
+# Sistema / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+~$*.docx
